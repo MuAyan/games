@@ -1,0 +1,489 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2113.65">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; color: #000000; -webkit-text-stroke: #000000}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; color: #000000; -webkit-text-stroke: #000000; min-height: 14.0px}
+    span.s1 {font-kerning: none}
+    span.s2 {font: 12.0px 'Apple Color Emoji'; font-kerning: none}
+    span.s3 {font: 12.0px 'Lucida Grande'; font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!doctype html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="en" class="h-full"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;head&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;title&gt;Binary Wave Transmitter&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;script src="/_sdk/element_sdk.js"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>body {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>box-sizing: border-box;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>overflow: hidden;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>#waveCanvas {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: block;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>width: 100%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>height: 100%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;style&gt;@view-transition { navigation: auto; }&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;script src="/_sdk/data_sdk.js" type="text/javascript"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;body class="h-full"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;main class="h-full w-full flex flex-col"&gt;&lt;!-- Top Half - Input Section --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">   </span>&lt;div class="h-1/2 w-full flex items-center justify-center p-8" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="bg-white rounded-2xl shadow-2xl p-8 max-w-2xl w-full"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">     </span>&lt;h1 id="title" class="text-4xl font-bold text-center mb-2"&gt;Binary Wave Transmitter&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">     </span>&lt;p id="instruction" class="text-center text-gray-600 mb-6"&gt;Type your message and send it as a binary wave signal!&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">     </span>&lt;div class="space-y-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div&gt;&lt;label for="messageInput" class="block text-sm font-medium text-gray-700 mb-2"&gt;Your Message&lt;/label&gt; &lt;input type="text" id="messageInput" placeholder="Type your message here..." class="w-full px-4 py-3 text-lg rounded-lg border-2 border-blue-300 focus:border-blue-500 focus:outline-none" maxlength="50"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;button id="convertBtn" class="w-full bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white font-bold py-4 px-6 rounded-lg text-xl shadow-lg transform transition hover:scale-105 active:scale-95"&gt; </span><span class="s2">🌊</span><span class="s1"> Convert to Binary Wave &lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">     </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">   </span>&lt;/div&gt;&lt;!-- Bottom Half - Wave Display --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">   </span>&lt;div class="h-1/2 w-full relative"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;canvas id="waveCanvas" class="absolute inset-0"&gt;&lt;/canvas&gt;&lt;!-- Binary Output Display --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="absolute top-4 right-4 bg-gray-900/90 backdrop-blur rounded-lg p-4 max-w-md"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">     </span>&lt;div class="text-gray-400 text-xs font-semibold mb-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>BINARY OUTPUT:</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">     </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">     </span>&lt;div id="binaryDisplay" class="text-green-400 font-mono text-sm break-all leading-relaxed max-h-32 overflow-y-auto"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>Waiting for transmission...</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">     </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">   </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/main&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const defaultConfig = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>title_text: "Binary Wave Transmitter",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>instruction_text: "Type your message and send it as a binary wave signal!",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>button_text: "</span><span class="s2">🌊</span><span class="s1"> Convert to Binary Wave",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background_color: "#1e293b",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>wave_color: "#3b82f6",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>text_color: "#1f2937",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>primary_action_color: "#3b82f6",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>secondary_surface_color: "#ffffff"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>};</span></p>
+<p class="p1"><span class="s1"><br>
+</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let config = { ...defaultConfig };</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const canvas = document.getElementById('waveCanvas');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const ctx = canvas.getContext('2d');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const messageInput = document.getElementById('messageInput');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const convertBtn = document.getElementById('convertBtn');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const binaryDisplay = document.getElementById('binaryDisplay');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let width, height;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let waves = [];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let animationId;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function resizeCanvas() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const container = canvas.parentElement;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>width = canvas.width = container.offsetWidth;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>height = canvas.height = container.offsetHeight;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function textToBinary(text) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>return text.split('').map(char =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return char.charCodeAt(0).toString(2).padStart(8, '0');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}).join(' ');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>class Wave {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>constructor(words) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>this.words = words;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>this.bitSpacing = 25;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>this.amplitude = 50;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>this.currentWordIndex = -1; // Start at -1 to show baseline first</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>this.waitFrames = 3; // 0.05 seconds at 60fps</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>this.transitionFrames = 30; // 0.5 seconds for transition</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>this.framesSinceChange = 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>this.isTransitioning = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>this.positions = [];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>this.transitionProgress = 0;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Calculate the maximum length needed across all words</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let maxLength = 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>this.words.forEach(word =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const binary = word.split('').map(char =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>return char.charCodeAt(0).toString(2).padStart(8, '0');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>}).join('');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>maxLength = Math.max(maxLength, binary.length);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Start with a flat line at center (y=0) with max length</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const totalWidth = maxLength * this.bitSpacing;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const startX = (width - totalWidth) / 2;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>for (let i = 0; i &lt; maxLength; i++) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>this.positions.push({</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>x: startX + i * this.bitSpacing,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>y: height / 2,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>targetY: height / 2,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>bit: null</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>setWord(wordIndex) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const word = this.words[wordIndex];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const binary = word.split('').map(char =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>return char.charCodeAt(0).toString(2).padStart(8, '0');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}).join('');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Calculate starting X to center the wave</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const totalWidth = binary.length * this.bitSpacing;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const startX = (width - totalWidth) / 2;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Create new positions for this word</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const newPositions = [];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>for (let i = 0; i &lt; binary.length; i++) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const bit = binary[i];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const targetY = bit === '1' ? height / 2 - this.amplitude : height / 2 + this.amplitude;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>newPositions.push({</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>x: startX + i * this.bitSpacing,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>y: targetY,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>targetY: targetY,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>bit: bit</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>this.positions = newPositions;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>startTransition(nextWordIndex) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const word = this.words[nextWordIndex];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const binary = word.split('').map(char =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>return char.charCodeAt(0).toString(2).padStart(8, '0');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}).join('');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Keep the max length from initialization</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const maxLen = this.positions.length;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Calculate starting X to center THIS word's wave</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const totalWidth = binary.length * this.bitSpacing;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const startX = (width - totalWidth) / 2;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Store old positions</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>this.oldPositions = [...this.positions];</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Create new target positions maintaining max length</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>this.newPositions = [];</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Find the center index</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const centerIndex = Math.floor(maxLen / 2);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const wordHalfLength = Math.floor(binary.length / 2);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>for (let i = 0; i &lt; maxLen; i++) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>// Calculate which bit this position corresponds to</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const bitIndex = i - (centerIndex - wordHalfLength);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>if (bitIndex &gt;= 0 &amp;&amp; bitIndex &lt; binary.length) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// This position has a bit</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const bit = binary[bitIndex];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const targetY = bit === '1' ? height / 2 - this.amplitude : height / 2 + this.amplitude;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const centerX = width / 2;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const offsetFromCenter = (i - centerIndex) * this.bitSpacing;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>this.newPositions.push({</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>x: centerX + offsetFromCenter,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>y: targetY,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>targetY: targetY,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>bit: bit</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// This position has no bit, stay at center line</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const centerX = width / 2;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const offsetFromCenter = (i - centerIndex) * this.bitSpacing;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>this.newPositions.push({</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>x: centerX + offsetFromCenter,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>y: height / 2,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>targetY: height / 2,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>bit: null</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>this.isTransitioning = true;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>this.transitionProgress = 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>update() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (this.isTransitioning) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>this.transitionProgress += 1 / this.transitionFrames;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>if (this.transitionProgress &gt;= 1) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Transition complete</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>this.positions = this.newPositions;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>this.isTransitioning = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>this.framesSinceChange = 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Ease-in-out interpolation</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const easeProgress = this.transitionProgress &lt; 0.5</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>? 2 * this.transitionProgress * this.transitionProgress</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>: 1 - Math.pow(-2 * this.transitionProgress + 2, 2) / 2;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Interpolate between old and new positions</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>this.positions = [];</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>for (let i = 0; i &lt; this.newPositions.length; i++) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>const oldPos = this.oldPositions[i];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>const newPos = this.newPositions[i];</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>this.positions.push({</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>x: oldPos.x + (newPos.x - oldPos.x) * easeProgress,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>y: oldPos.y + (newPos.y - oldPos.y) * easeProgress,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>targetY: newPos.targetY,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>bit: newPos.bit</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>this.framesSinceChange++;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>// Wait for 1 second, then transition to next word</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>if (this.framesSinceChange &gt;= this.waitFrames) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>this.currentWordIndex++;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (this.currentWordIndex &lt; this.words.length) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>// Start transition to next word</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>this.startTransition(this.currentWordIndex);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>// All words done</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>return false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return true;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>draw() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const centerY = height / 2;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Draw the wave line with smooth curves using Catmull-Rom spline</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>ctx.beginPath();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>ctx.strokeStyle = config.wave_color || defaultConfig.wave_color;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>ctx.lineWidth = 4;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>ctx.lineJoin = 'round';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>ctx.lineCap = 'round';</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (this.positions.length &gt; 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>ctx.moveTo(this.positions[0].x, this.positions[0].y);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>// Draw smooth curves through all points</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>for (let i = 0; i &lt; this.positions.length - 1; i++) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const p0 = this.positions[Math.max(0, i - 1)];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const p1 = this.positions[i];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const p2 = this.positions[i + 1];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const p3 = this.positions[Math.min(this.positions.length - 1, i + 2)];</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Create smooth bezier curve using adjacent points</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const cp1x = p1.x + (p2.x - p0.x) / 6;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const cp1y = p1.y + (p2.y - p0.y) / 6;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const cp2x = p2.x - (p3.x - p1.x) / 6;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const cp2y = p2.y - (p3.y - p1.y) / 6;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, p2.x, p2.y);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>ctx.stroke();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Draw dots at each position</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>for (let i = 0; i &lt; this.positions.length; i++) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const pos = this.positions[i];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const bit = pos.bit;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>// Draw dots for all positions</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>ctx.beginPath();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>ctx.arc(pos.x, pos.y, bit !== null ? 3 : 2, 0, Math.PI * 2);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>ctx.fillStyle = config.wave_color || defaultConfig.wave_color;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>ctx.globalAlpha = bit !== null ? 1 : 0.3;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>ctx.fill();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>ctx.globalAlpha = 1;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Draw current word label</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>ctx.font = 'bold 24px monospace';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>ctx.fillStyle = config.wave_color || defaultConfig.wave_color;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>ctx.textAlign = 'center';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (this.currentWordIndex &gt;= 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>ctx.fillText(this.words[this.currentWordIndex], width / 2, 50);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function animate() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>ctx.fillStyle = config.background_color || defaultConfig.background_color;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>ctx.fillRect(0, 0, width, height);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// Draw grid</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>ctx.strokeStyle = `${config.wave_color || defaultConfig.wave_color}20`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>ctx.lineWidth = 1;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>for (let i = 0; i &lt; width; i += 50) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>ctx.beginPath();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>ctx.moveTo(i, 0);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>ctx.lineTo(i, height);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>ctx.stroke();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>for (let i = 0; i &lt; height; i += 50) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>ctx.beginPath();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>ctx.moveTo(0, i);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>ctx.lineTo(width, i);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>ctx.stroke();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// Draw center line</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>ctx.strokeStyle = `${config.wave_color || defaultConfig.wave_color}40`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>ctx.lineWidth = 2;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>ctx.setLineDash([10, 10]);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>ctx.beginPath();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>ctx.moveTo(0, height / 2);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>ctx.lineTo(width, height / 2);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>ctx.stroke();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>ctx.setLineDash([]);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>waves = waves.filter(wave =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>wave.draw();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return wave.update();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>animationId = requestAnimationFrame(animate);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>convertBtn.addEventListener('click', () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const message = messageInput.value.trim();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (!message) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>binaryDisplay.textContent = '</span><span class="s3">�����</span><span class="s1"> Please enter a message first!';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>binaryDisplay.style.color = '#fbbf24';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const binary = textToBinary(message);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>binaryDisplay.textContent = binary;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>binaryDisplay.style.color = '#4ade80';</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const words = message.split(' ').filter(word =&gt; word.length &gt; 0);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// Clear previous waves and send new one</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>waves = [];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>waves.push(new Wave(words));</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>messageInput.value = '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>messageInput.addEventListener('keypress', (e) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (e.key === 'Enter') {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>convertBtn.click();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>messageInput.addEventListener('input', () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (messageInput.value) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>binaryDisplay.textContent = 'Ready to transmit...';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>binaryDisplay.style.color = '#60a5fa';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>binaryDisplay.textContent = 'Waiting for input...';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>binaryDisplay.style.color = '#9ca3af';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function onConfigChange(newConfig) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>config = { ...defaultConfig, ...newConfig };</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById('title').textContent = config.title_text || defaultConfig.title_text;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById('instruction').textContent = config.instruction_text || defaultConfig.instruction_text;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>convertBtn.innerHTML = config.button_text || defaultConfig.button_text;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById('title').style.color = config.text_color || defaultConfig.text_color;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById('instruction').style.color = config.text_color || defaultConfig.text_color;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const cardBg = config.secondary_surface_color || defaultConfig.secondary_surface_color;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.querySelector('.bg-white\\/95').style.backgroundColor = cardBg;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const btnColor = config.primary_action_color || defaultConfig.primary_action_color;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>convertBtn.style.background = `linear-gradient(to right, ${btnColor}, ${btnColor}dd)`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if (window.elementSdk) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>window.elementSdk.init({</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>defaultConfig,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>onConfigChange: async (newConfig) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>onConfigChange(newConfig);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>mapToCapabilities: (config) =&gt; ({</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>recolorables: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>get: () =&gt; config.background_color || defaultConfig.background_color,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>set: (value) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>config.background_color = value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>window.elementSdk.setConfig({ background_color: value });</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>get: () =&gt; config.secondary_surface_color || defaultConfig.secondary_surface_color,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>set: (value) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>config.secondary_surface_color = value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>window.elementSdk.setConfig({ secondary_surface_color: value });</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>get: () =&gt; config.text_color || defaultConfig.text_color,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>set: (value) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>config.text_color = value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>window.elementSdk.setConfig({ text_color: value });</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>get: () =&gt; config.primary_action_color || defaultConfig.primary_action_color,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>set: (value) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>config.primary_action_color = value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>window.elementSdk.setConfig({ primary_action_color: value });</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>get: () =&gt; config.wave_color || defaultConfig.wave_color,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>set: (value) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>config.wave_color = value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>window.elementSdk.setConfig({ wave_color: value });</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>borderables: [],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>fontEditable: undefined,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>fontSizeable: undefined</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>mapToEditPanelValues: (config) =&gt; new Map([</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>["title_text", config.title_text || defaultConfig.title_text],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>["instruction_text", config.instruction_text || defaultConfig.instruction_text],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>["button_text", config.button_text || defaultConfig.button_text]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>])</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>window.addEventListener('resize', resizeCanvas);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>resizeCanvas();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>animate();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>onConfigChange(config);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;script&gt;(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ab58a81107f4eae',t:'MTc2NTI5NDE5OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&amp;&amp;(document.onreadystatechange=e,c())}}}})();&lt;/script&gt;&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
